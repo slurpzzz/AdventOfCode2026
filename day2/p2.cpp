@@ -11,19 +11,36 @@ int main() {
     cin >> program;
     string waypoint = "roygbv";
     array<int, 128> color_pos;
+    map<char, int> instruction_counts;
 
     for (int i = 0; i < waypoint.size(); i++)
         color_pos[waypoint[i]] = i;
 
-    ll dist = 0;
-    int i = 0;
+    ll total_dist = 0;
 
     for (char c : program) {
-        if (color_pos[c] != i)
-            dist += (color_pos[c] - i + 6) % 6;
-        else
-            dist += 6;
-        i = color_pos[c];
+        instruction_counts[c]++;
     }
-    cout << dist << endl;
+    int i = 0;
+    for (int j = program.size(); j > 0; j--) {
+        int best_dist = 0;
+        char best_color = 'r';
+        for (const auto &[color, count] : instruction_counts) {
+            if (count <= 0)
+                continue;
+            int dist;
+            if (color_pos[color] != i)
+                dist = (color_pos[color] - i + 6) % 6;
+            else
+                dist = 6;
+            if (dist > best_dist) {
+                best_dist = dist;
+                best_color = color;
+            }
+        }
+        instruction_counts[best_color]--;
+        i = color_pos[best_color];
+        total_dist += best_dist;
+    }
+    cout << total_dist << endl;
 }

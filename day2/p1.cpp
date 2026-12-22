@@ -1,7 +1,6 @@
 
 #include <bits/stdc++.h>
 #include <ios>
-#include <unordered_map>
 using namespace std;
 using ll = long long;
 
@@ -12,13 +11,9 @@ int main() {
     cin >> program;
     string waypoint = "roygbv";
     array<int, 128> color_pos;
-    unordered_map<char, int> instruction_counts;
 
     for (int i = 0; i < waypoint.size(); i++)
         color_pos[waypoint[i]] = i;
-
-    for (char c : program)
-        instruction_counts[c]++;
 
     ll dist = 0;
     int i = 0;
