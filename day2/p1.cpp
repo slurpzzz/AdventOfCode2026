@@ -24,11 +24,10 @@ int main() {
     int i = 0;
 
     for (char c : program) {
-        while (j)
-            if (color_pos[c] != i)
-                dist += (color_pos[c] - i + 6) % 6;
-            else
-                dist += 6;
+        if (color_pos[c] != i)
+            dist += (color_pos[c] - i + 6) % 6;
+        else
+            dist += 6;
         i = color_pos[c];
     }
     cout << dist << endl;
