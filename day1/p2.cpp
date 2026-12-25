@@ -1,7 +1,4 @@
-
 #include <bits/stdc++.h>
-#include <ios>
-#include <queue>
 #include <unordered_map>
 using namespace std;
 using ll = long long;
@@ -10,23 +7,15 @@ int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(nullptr);
     int n;
-    priority_queue<pair<int, int>> maxHeap;
-    unordered_map<int, int> freq_map;
-    while (cin >> n) {
-        freq_map[n]++;
-    }
-    for (const auto &[id, freq] : freq_map) {
-        if (maxHeap.size() < 3)
-            maxHeap.emplace(freq, id);
-        else if (freq < maxHeap.top().first) {
-            maxHeap.pop();
-            maxHeap.emplace(freq, id);
-        }
-    }
-    ll res = maxHeap.top().second;
-    maxHeap.pop();
-    res *= maxHeap.top().second;
-    maxHeap.pop();
-    res *= maxHeap.top().second;
+    unordered_map<int, int> freq;
+
+    while (cin >> n)
+        freq[n]++;
+    vector<pair<int, int>> v(freq.begin(), freq.end());
+    partial_sort(
+        v.begin(), v.begin() + min<int>(3, v.size()), v.end(),
+        [](const auto &a, const auto &b) { return a.second < b.second; });
+
+    ll res = v[0].first * v[1].first * v[2].first;
     cout << res << endl;
 }
